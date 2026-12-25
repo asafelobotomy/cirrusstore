@@ -38,8 +38,9 @@ layout.
 - Pin GitHub Actions to commits, with the version in a comment.
 
 ## Open work
-The first site was published on 11 November 2026 (serial 1, 19 apps,
-expires 10 May 2027): signed by the maintainer, deployed by `pages.yml`,
+The first site was published on 11 November 2026 (serial 1, 19 apps).
+The current one is serial 2, signed on 19 November 2026 with 24 apps, and
+expires on 18 May 2027. The first was signed by the maintainer, deployed by `pages.yml`,
 verified from a download against `cirrusstore.pub`, and fetched by a
 CirrusUX 0.7.1 panel, which installed, opened and removed Prowlarr from it.
 Every app was first installed, opened and removed through a panel on a
@@ -53,5 +54,5 @@ To publish a change: edit `defs/`, let `check.yml` pass, then the
 maintainer runs `scripts/sign.sh KEY`, commits and pushes `site/`.
 
 Later: new apps (one per pull request, with the tested tag), a page at the
-site root that lists the apps for people, and re-signing before 10 May 2027
-(the weekly check fails from 10 April).
+site root that lists the apps for people, and re-signing before 18 May 2027
+(the weekly check fails from 18 April).
