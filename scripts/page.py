@@ -92,7 +92,7 @@ def page(site):
 <main>
 <h1>CirrusStore</h1>
 <p class="lead">The official app catalogue for <a href="https://github.com/asafelobotomy/CirrusUX">CirrusUX</a>, a web panel for a server at home. There are {count} apps here. Each was installed, opened and removed on a test machine first, and is pinned to one exact image.</p>
-<p class="lead">To install one, open <strong>CirrusStore</strong> in your own panel and press <strong>Check CirrusStore</strong>. Nothing is installed from this page.</p>
+<p class="lead">To install one, open <strong>CirrusStore</strong> in your own panel and press <strong>Check for new apps</strong>. Nothing is installed from this page.</p>
 {"".join(sections)}
 <footer>
 <p>Catalogue number {e(index.get("serial", ""))}, signed until {e(until)}. Your server checks every app's signature itself before it runs anything; this page is only a list for people and isn't part of that check.</p>

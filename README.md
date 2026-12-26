@@ -3,7 +3,7 @@
 The official app catalogue for [CirrusUX](https://github.com/asafelobotomy/CirrusUX),
 the self-hosting web panel. Panels fetch it from
 `https://asafelobotomy.github.io/cirrusstore/` when their owner presses
-**Check CirrusStore**, check every signature against the key built into
+**Check for new apps**, check every signature against the key built into
 CirrusUX, and offer the apps it lists. New apps and newer image versions
 arrive this way without waiting for a CirrusUX release.
 

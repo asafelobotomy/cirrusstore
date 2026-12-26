@@ -44,5 +44,5 @@
     "path": "/alive"
   },
   "minMemoryMB": 128,
-  "notes": "The Bitwarden apps need HTTPS: reach it through tailscale serve or your reverse proxy. Turn new accounts off once yours exists."
+  "notes": "The Bitwarden apps need HTTPS: reach it through tailscale serve or your reverse proxy. Turn new accounts off once yours exists: Settings on this app's page."
 }

@@ -62,6 +62,16 @@ To publish a change: edit `defs/`, let `scripts/release-check.sh` pass,
 then the maintainer runs `scripts/sign.sh KEY`, commits and pushes
 `site/`, and runs `scripts/publish-site.sh`.
 
+Waiting for the CirrusUX release after 0.15.0: it checks definitions more
+strictly (text is one plain line, paths are plain) and adds Settings to an
+installed app's page. Once it is out, raise `CIRRUSUX_TAG` and
+`CIRRUSUX_COMMIT` in `cirrusux.env` to it, then sign: Vaultwarden's and
+Vikunja's notes already point at Settings for turning new accounts off,
+which older panels don't have. Gitea's definition says nothing about
+registration yet (Gitea's own default lets anyone register): give it a
+choice like Vaultwarden's, tested, in its own pull request. `pins.sh` on
+26 December 2026 found a newer `latest` for every app but Jellyfin.
+
 Later: new apps (one per pull request, with the tested tag), and
 re-signing before 18 May 2027 (the weekly check fails from 18 April). The
 apps page first appears the next time `scripts/publish-site.sh` runs.

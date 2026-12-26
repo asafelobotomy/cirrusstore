@@ -54,5 +54,5 @@
     "path": "/api/v1/info"
   },
   "minMemoryMB": 128,
-  "notes": "The first visit lets you register. Turn new accounts off once everyone in the household has one."
+  "notes": "The first visit lets you register. Turn new accounts off once everyone in the household has one: Settings on this app's page."
 }
