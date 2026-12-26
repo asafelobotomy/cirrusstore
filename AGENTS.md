@@ -67,10 +67,20 @@ strictly (text is one plain line, paths are plain) and adds Settings to an
 installed app's page. Once it is out, raise `CIRRUSUX_TAG` and
 `CIRRUSUX_COMMIT` in `cirrusux.env` to it, then sign: Vaultwarden's and
 Vikunja's notes already point at Settings for turning new accounts off,
-which older panels don't have. Gitea's definition says nothing about
-registration yet (Gitea's own default lets anyone register): give it a
-choice like Vaultwarden's, tested, in its own pull request. `pins.sh` on
-26 December 2026 found a newer `latest` for every app but Jellyfin.
+which older panels don't have, and Gitea now has the same choice
+("Turn off new accounts", tried both ways on 28.5.0).
+
+On 26 December 2026 every pin but Jellyfin's was moved to its newest
+release with `scripts/newest.sh --write` (Lidarr and Sonarr by hand, to the
+build `latest` names). Each was tried with Docker in a cloud session: the
+old pin installed, then the new one started on the same data and answered
+its check. The seven LinuxServer images were pulled from Docker Hub by the
+same digest, because that session could not pull from ghcr.io. Not
+confirmed there: Seerr (ghcr.io only) and tinyMediaManager (it started at
+both versions, but its web port never answered in that session). Nobody
+has tried the new pins with Podman or through a panel yet: do that, for
+those two at least, before signing. Uptime Kuma's `latest` is not its
+newest 2.x release, so `pins.sh` keeps listing it.
 
 Later: new apps (one per pull request, with the tested tag), and
 re-signing before 18 May 2027 (the weekly check fails from 18 April). The

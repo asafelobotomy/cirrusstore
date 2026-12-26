@@ -28,6 +28,7 @@ scripts/
   check.sh             checks defs/ and site/ without the signing key
   sign.sh              signs defs/ into site/, with the offline key
   pins.sh              compares each pinned image with its registry
+  newest.sh            lists the releases after each pin; --write pins the newest
   page.py              writes the page at the site root that lists the apps
 ```
 
