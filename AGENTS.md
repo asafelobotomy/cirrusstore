@@ -10,6 +10,13 @@ layout.
 - Check everything CI checks: `scripts/check.sh` (needs git and Go; it
   builds the pinned `cirrusstore` tool into `.tools/` the first time).
   `shellcheck scripts/*.sh` too.
+- `scripts/pins.sh` compares every pin with its registry (curl and jq, no
+  login) and changes nothing. `pins.yml` runs it weekly and keeps one issue
+  up to date. "Probably newer" means `latest` is another image: find the
+  tag, test it, then pin it.
+- `python3 scripts/page.py site /tmp/index.html` writes the page that
+  lists the apps for people. `pages.yml` adds it to a copy of `site/` when
+  it publishes; it is never committed into `site/`.
 - Try a tool change from a local CirrusUX checkout:
   `CIRRUSUX_SRC=../CirrusUX scripts/check.sh`.
 - `scripts/sign.sh KEY` (or `--agent`, through the SSH agent) signs with the offline key. Only the maintainer
@@ -53,6 +60,7 @@ counter (Sonarr's `-ls4` is newer than `-ls329`).
 To publish a change: edit `defs/`, let `check.yml` pass, then the
 maintainer runs `scripts/sign.sh KEY`, commits and pushes `site/`.
 
-Later: new apps (one per pull request, with the tested tag), a page at the
-site root that lists the apps for people, and re-signing before 18 May 2027
-(the weekly check fails from 18 April).
+Later: new apps (one per pull request, with the tested tag), and
+re-signing before 18 May 2027 (the weekly check fails from 18 April). The
+apps page first appears the next time `pages.yml` runs: at the next
+signing, or when it is started by hand.

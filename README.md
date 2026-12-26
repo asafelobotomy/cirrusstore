@@ -27,6 +27,8 @@ scripts/
   tool.sh              builds that tool from the pinned tag and commit
   check.sh             checks defs/ and site/ without the signing key
   sign.sh              signs defs/ into site/, with the offline key
+  pins.sh              compares each pinned image with its registry
+  page.py              writes the page at the site root that lists the apps
 ```
 
 The definition format, envelopes, serials and expiry are described in

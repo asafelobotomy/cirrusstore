@@ -32,3 +32,7 @@ jobs:
         run: shellcheck scripts/*.sh
       - name: Definitions and site
         run: scripts/check.sh
+      - name: The apps page builds
+        run: |
+          test -f site/index.json || exit 0
+          python3 scripts/page.py site "$RUNNER_TEMP/index.html"

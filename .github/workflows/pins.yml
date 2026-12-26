@@ -1,0 +1,60 @@
+# Once a week, compares every pinned image with its registry
+# (scripts/pins.sh) and keeps one issue up to date with what it finds: tags
+# whose digest changed, and apps whose `latest` is a newer image. It changes
+# nothing in the repository; a person tests and pins. Actions are pinned to
+# commits, like images are pinned to digests.
+name: pins
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pins
+  cancel-in-progress: true
+
+jobs:
+  pins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Images newer than their pins
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Compare pins with the registries
+        id: pins
+        run: |
+          set +e
+          scripts/pins.sh --markdown > "$RUNNER_TEMP/pins.md"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/pins.md"
+      - name: Keep the issue up to date
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title |
+            jq -r --arg t "$TITLE" 'map(select(.title == $t)) | .[0].number // empty')
+          if [ "${{ steps.pins.outputs.status }}" = 0 ]; then
+            [ -z "$number" ] || gh issue close "$number" --comment "Every pin matches its registry again."
+            exit 0
+          fi
+          {
+            echo "The weekly check (\`scripts/pins.sh\`) found these on $(date -u +%F). This issue is rewritten each week and closes itself when nothing is left."
+            echo
+            cat "$RUNNER_TEMP/pins.md"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
+      - name: Fail if a registry couldn't be asked
+        if: steps.pins.outputs.status == '2'
+        run: exit 1
