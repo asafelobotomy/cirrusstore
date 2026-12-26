@@ -46,7 +46,9 @@ In short:
 
 Anyone can propose an app or a new version: see
 [CONTRIBUTING.md](CONTRIBUTING.md). A pull request changes `defs/` only.
-CI checks it with a throwaway key, so it doesn't need the real one.
+`scripts/release-check.sh` checks it with a throwaway key, so it doesn't
+need the real one. The maintainer runs it before merging; GitHub Actions is
+not used.
 
 Publishing is the maintainer's step, on a machine with the offline key:
 
@@ -54,11 +56,14 @@ Publishing is the maintainer's step, on a machine with the offline key:
 scripts/sign.sh /media/offline/cirrusstore.key     # or: scripts/sign.sh --agent
 git diff --stat site/        # one envelope per changed app, and the index
 git add site && git commit -m 'Sign the catalogue' && git push
+scripts/publish-site.sh      # checks it again, publishes it
 ```
 
-Pushing `site/` to `main` runs `.github/workflows/pages.yml`, which checks
-the site again and publishes it. A weekly check fails a month before the
-signatures expire; re-sign then with the same command.
+GitHub Pages serves the `gh-pages` branch, which only
+`scripts/publish-site.sh` writes: the files of `site/` on `main`, as they are.
+A weekly check on the maintainer's machine (a systemd timer from uQ's
+`uq-release timers`) fails a month before the signatures expire; re-sign then
+with the same commands.
 
 `--agent` signs through the SSH agent at `$SSH_AUTH_SOCK` instead, so the key
 can stay in a password manager. The agent must hold the key in

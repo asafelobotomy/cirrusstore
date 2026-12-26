@@ -7,9 +7,13 @@ The official, signed app catalogue for CirrusUX (sister repository:
 layout.
 
 ## Commands
-- Check everything CI checks: `scripts/check.sh` (needs git and Go; it
-  builds the pinned `cirrusstore` tool into `.tools/` the first time).
-  `shellcheck scripts/*.sh` too.
+- GitHub Actions is not used. Check everything before merging to main:
+  `scripts/release-check.sh` (shellcheck and `scripts/check.sh`; needs git
+  and Go, and builds the pinned `cirrusstore` tool into `.tools/` the first
+  time), or the same in a clean container: `uq-release check cirrusstore`
+  (uQ's `scripts/uq-release`).
+- `scripts/publish-site.sh` publishes the signed `site/` of main to the
+  `gh-pages` branch. Run it after a signing is merged.
 - Try a tool change from a local CirrusUX checkout:
   `CIRRUSUX_SRC=../CirrusUX scripts/check.sh`.
 - `scripts/sign.sh KEY` (or `--agent`, through the SSH agent) signs with the offline key. Only the maintainer
@@ -35,11 +39,10 @@ layout.
   `aa:bb:cc:dd:ee:ff`.
 - Plain English in descriptions and notes: short sentences, no jargon a
   home user wouldn't know.
-- Pin GitHub Actions to commits, with the version in a comment.
 
 ## Open work
 The first site was published on 11 November 2026 (serial 1, 19 apps,
-expires 10 May 2027): signed by the maintainer, deployed by `pages.yml`,
+expires 10 May 2027): signed by the maintainer, deployed by GitHub Pages,
 verified from a download against `cirrusstore.pub`, and fetched by a
 CirrusUX 0.7.1 panel, which installed, opened and removed Prowlarr from it.
 Every app was first installed, opened and removed through a panel on a

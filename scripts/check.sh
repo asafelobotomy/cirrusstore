@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks the repository without the signing key, the way CI does:
+# Checks the repository without the signing key:
 #   1. every definition in defs/ is one CirrusUX accepts (signed and
 #      verified with a throwaway key), and its file is named after its id;
 #   2. the published site/, once there is one, verifies against
