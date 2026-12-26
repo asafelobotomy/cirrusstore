@@ -1,0 +1,19 @@
+# The checks .github/workflows/check.yml runs, for a CirrusUX server that
+# keeps this repository (CirrusUX's docs/BUILDS.md). Nothing here signs.
+timeout: 15m
+cache: true
+steps:
+  - name: scripts
+    image: koalaman/shellcheck-alpine:v0.11.0
+    commands:
+      - shellcheck scripts/*.sh
+  - name: check
+    image: golang:1.27
+    env:
+      GOCACHE: /cache/go-build
+      GOPATH: /cache/go
+      GOFLAGS: -buildvcs=false
+    commands:
+      # Definitions, and the signed site against cirrusstore.pub. It builds
+      # the cirrusstore tool from the CirrusUX release cirrusux.env pins.
+      - scripts/check.sh
