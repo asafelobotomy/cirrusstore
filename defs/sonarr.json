@@ -7,8 +7,8 @@
   "color": "#35c5f4",
   "group": "Downloads",
   "image": "ghcr.io/linuxserver/sonarr",
-  "tag": "4.0.20.3014-ls4",
-  "digest": "sha256:673dc4609a5672bc8e46069c86ffcea283a86b48d34a6c93d8da8c24a1b87571",
+  "tag": "4.0.20.3014-ls11",
+  "digest": "sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293",
   "ports": [
     {
       "name": "web",

@@ -7,8 +7,8 @@
   "color": "#7b5ea7",
   "group": "Downloads",
   "image": "ghcr.io/linuxserver/bazarr",
-  "tag": "v1.6.2-ls372",
-  "digest": "sha256:832820dec70bce9e912c6eee7a95baf6551e03dbc63325a7208daaa455423752",
+  "tag": "v1.6.3-ls378",
+  "digest": "sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa",
   "ports": [
     {
       "name": "web",
