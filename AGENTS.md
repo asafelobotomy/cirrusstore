@@ -7,16 +7,18 @@ The official, signed app catalogue for CirrusUX (sister repository:
 layout.
 
 ## Commands
-- Check everything CI checks: `scripts/check.sh` (needs git and Go; it
-  builds the pinned `cirrusstore` tool into `.tools/` the first time).
-  `shellcheck scripts/*.sh` too.
+- GitHub Actions is not used. Check everything before merging to main:
+  `scripts/release-check.sh` (shellcheck, `scripts/check.sh` and a build of
+  the apps page; needs git, Go and python3, and builds the pinned
+  `cirrusstore` tool into `.tools/` the first time), or the same in a clean
+  container: `uq-release check cirrusstore` (uQ's `scripts/uq-release`).
+- `scripts/publish-site.sh` publishes the signed `site/` of main to the
+  `gh-pages` branch, with the page that lists the apps for people
+  (`scripts/page.py`) as `index.html`. The page is made at publishing and
+  never committed into `site/`. Run it after a signing is merged.
 - `scripts/pins.sh` compares every pin with its registry (curl and jq, no
-  login) and changes nothing. `pins.yml` runs it weekly and keeps one issue
-  up to date. "Probably newer" means `latest` is another image: find the
-  tag, test it, then pin it.
-- `python3 scripts/page.py site /tmp/index.html` writes the page that
-  lists the apps for people. `pages.yml` adds it to a copy of `site/` when
-  it publishes; it is never committed into `site/`.
+  login) and changes nothing. Run it by hand now and then. "Probably newer"
+  means `latest` is another image: find the tag, test it, then pin it.
 - Try a tool change from a local CirrusUX checkout:
   `CIRRUSUX_SRC=../CirrusUX scripts/check.sh`.
 - `scripts/sign.sh KEY` (or `--agent`, through the SSH agent) signs with the offline key. Only the maintainer
@@ -42,12 +44,11 @@ layout.
   `aa:bb:cc:dd:ee:ff`.
 - Plain English in descriptions and notes: short sentences, no jargon a
   home user wouldn't know.
-- Pin GitHub Actions to commits, with the version in a comment.
 
 ## Open work
 The first site was published on 11 November 2026 (serial 1, 19 apps).
 The current one is serial 2, signed on 19 November 2026 with 24 apps, and
-expires on 18 May 2027. The first was signed by the maintainer, deployed by `pages.yml`,
+expires on 18 May 2027. The first was signed by the maintainer, deployed by GitHub Pages,
 verified from a download against `cirrusstore.pub`, and fetched by a
 CirrusUX 0.7.1 panel, which installed, opened and removed Prowlarr from it.
 Every app was first installed, opened and removed through a panel on a
@@ -57,10 +58,10 @@ When pinning a LinuxServer image, check the tag against the `latest`
 digest, not the highest build number: LinuxServer restarts its build
 counter (Sonarr's `-ls4` is newer than `-ls329`).
 
-To publish a change: edit `defs/`, let `check.yml` pass, then the
-maintainer runs `scripts/sign.sh KEY`, commits and pushes `site/`.
+To publish a change: edit `defs/`, let `scripts/release-check.sh` pass,
+then the maintainer runs `scripts/sign.sh KEY`, commits and pushes
+`site/`, and runs `scripts/publish-site.sh`.
 
 Later: new apps (one per pull request, with the tested tag), and
 re-signing before 18 May 2027 (the weekly check fails from 18 April). The
-apps page first appears the next time `pages.yml` runs: at the next
-signing, or when it is started by hand.
+apps page first appears the next time `scripts/publish-site.sh` runs.

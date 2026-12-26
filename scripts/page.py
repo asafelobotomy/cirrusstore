@@ -6,8 +6,8 @@
 It reads the signed files in SITE (index.json and apps/*.json) and writes
 one self-contained page: no scripts, nothing loaded from anywhere else. The
 page is for reading. It isn't signed and CirrusUX never reads it; panels
-fetch and verify the JSON files beside it. pages.yml runs this on a copy of
-site/ when it publishes, so site/ itself stays exactly as it was signed.
+fetch and verify the JSON files beside it. publish-site.sh adds the page to
+what it publishes, so site/ itself stays exactly as it was signed.
 """
 import html
 import json

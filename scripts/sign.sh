@@ -1,6 +1,7 @@
 #!/bin/bash
 # Signs defs/ into site/ with the official offline key, for the maintainer
-# only. Then review `git diff site/`, commit and push; Pages publishes it.
+# only. Then review `git diff site/`, commit, push and run
+# scripts/publish-site.sh.
 #
 #   scripts/sign.sh /media/offline/cirrusstore.key [DAYS]
 #   scripts/sign.sh --agent [DAYS]
