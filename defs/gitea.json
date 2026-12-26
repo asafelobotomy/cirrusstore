@@ -44,7 +44,7 @@
     },
     {
       "name": "GITEA__SERVER__SSH_PORT",
-      "value": "2222"
+      "value": "{{port:ssh}}"
     },
     {
       "name": "GITEA__SERVICE__DISABLE_REGISTRATION",
@@ -61,5 +61,6 @@
     "path": "/api/healthz"
   },
   "minMemoryMB": 256,
-  "notes": "The first visit shows the setup page: keep SQLite, set the server's address, and create the admin account at the bottom. Git over SSH uses port 2222. Anyone who reaches it can make an account: turn new accounts off once yours exists, in Settings on this app's page."
+  "notes": "The first visit shows the setup page: keep SQLite, set the server's address, and create the admin account at the bottom. Git over SSH uses the ssh port you pick, 2222 at first. Anyone who reaches it can make an account: turn new accounts off once yours exists, in Settings on this app's page.",
+  "minVersion": "0.16.0"
 }

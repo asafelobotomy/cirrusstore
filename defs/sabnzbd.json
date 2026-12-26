@@ -54,5 +54,7 @@
     "path": "/"
   },
   "minMemoryMB": 256,
-  "notes": "The first visit runs a wizard for your Usenet provider; set the folders to /data/downloads/incomplete and /data/downloads/complete. If it says the hostname failed verification, open it once by the server's IP address and add the name under Config → Special → host_whitelist. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+  "notes": "The first visit runs a wizard for your Usenet provider; set the folders to /data/downloads/incomplete and /data/downloads/complete. Sonarr, Radarr and Lidarr reach it as sabnzbd, port 8080. If it says the hostname failed verification, open it once by the server's IP address and add the name under Config → Special → host_whitelist. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+  "network": "media",
+  "minVersion": "0.16.0"
 }

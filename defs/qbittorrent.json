@@ -14,18 +14,21 @@
       "name": "web",
       "container": 8090,
       "host": 8090,
-      "main": true
+      "main": true,
+      "same": true
     },
     {
       "name": "peers",
       "container": 6881,
-      "host": 6881
+      "host": 6881,
+      "same": true
     },
     {
       "name": "peers-udp",
       "container": 6881,
       "host": 6881,
-      "protocol": "udp"
+      "protocol": "udp",
+      "same": true
     }
   ],
   "volumes": [
@@ -61,11 +64,11 @@
     },
     {
       "name": "WEBUI_PORT",
-      "value": "8090"
+      "value": "{{port:web}}"
     },
     {
       "name": "TORRENTING_PORT",
-      "value": "6881"
+      "value": "{{port:peers}}"
     }
   ],
   "check": {
@@ -73,5 +76,7 @@
     "path": "/"
   },
   "minMemoryMB": 256,
-  "notes": "Keep the suggested web port, 8090: qBittorrent refuses its own page when the two sides differ. Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Set the download folder to /data/downloads. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+  "notes": "Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Set the download folder to /data/downloads. Sonarr, Radarr and Lidarr reach it as qbittorrent, on its web port. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+  "network": "media",
+  "minVersion": "0.16.0"
 }
