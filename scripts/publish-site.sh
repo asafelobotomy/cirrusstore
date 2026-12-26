@@ -1,6 +1,7 @@
 #!/bin/bash
 # Publishes the signed site/ of main: checks it, then pushes exactly those
-# files to the gh-pages branch, which GitHub Pages serves. Run it after the
+# files, plus a page listing the apps, to the gh-pages branch, which GitHub
+# Pages serves. Run it after the
 # newly signed site/ is on main.
 #
 #   scripts/publish-site.sh [--dry-run]
@@ -15,9 +16,19 @@ git fetch -q origin
 [ -f site/index.json ] || fail "site/ isn't signed yet"
 scripts/check.sh
 
-# The branch holds site/ as it is, and .nojekyll so Pages leaves it alone.
+# The branch holds site/ as it is, .nojekyll so Pages leaves it alone, and
+# index.html: the page that lists the apps for people, made from the signed
+# files (scripts/page.py). The page isn't signed and no panel reads it.
 empty=$(git hash-object -w --stdin </dev/null)
-tree=$({ git ls-tree HEAD:site; printf '100644 blob %s\t.nojekyll\n' "$empty"; } | git mktree)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+python3 scripts/page.py site "$tmp/index.html" >/dev/null
+page=$(git hash-object -w "$tmp/index.html")
+tree=$({
+	git ls-tree HEAD:site
+	printf '100644 blob %s\t.nojekyll\n' "$empty"
+	printf '100644 blob %s\tindex.html\n' "$page"
+} | git mktree)
 old=$(git rev-parse -q --verify origin/gh-pages || true)
 if [ -n "$old" ] && [ "$(git rev-parse "$old^{tree}")" = "$tree" ]; then
 	echo "publish-site: gh-pages already has this site"

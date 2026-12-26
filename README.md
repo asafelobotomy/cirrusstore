@@ -9,8 +9,8 @@ arrive this way without waiting for a CirrusUX release.
 
 ## Status
 
-Published since 11 November 2026: 19 apps, serial 1, signed until 10 May
-2027. The public key is in CirrusUX since 0.7.1. What is left is in
+Published since 11 November 2026. The current catalogue has 24 apps (serial
+2) and is signed until 18 May 2027. The public key is in CirrusUX since 0.7.1. What is left is in
 [AGENTS.md](AGENTS.md), "Open work".
 
 ## How it fits together
@@ -27,6 +27,8 @@ scripts/
   tool.sh              builds that tool from the pinned tag and commit
   check.sh             checks defs/ and site/ without the signing key
   sign.sh              signs defs/ into site/, with the offline key
+  pins.sh              compares each pinned image with its registry
+  page.py              writes the page at the site root that lists the apps
 ```
 
 The definition format, envelopes, serials and expiry are described in
