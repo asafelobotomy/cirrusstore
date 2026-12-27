@@ -1,172 +1,183 @@
 {
   "source": "cirrusstore",
-  "serial": 2,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 3,
+  "expires": "2027-06-25T09:34:09Z",
   "apps": [
     {
       "id": "actual",
-      "serial": 1,
+      "serial": 2,
       "name": "Actual Budget",
       "group": "Organise",
       "icon": "LayoutDashboard"
     },
     {
       "id": "audiobookshelf",
-      "serial": 1,
+      "serial": 2,
       "name": "Audiobookshelf",
       "group": "Watch \u0026 listen",
-      "icon": "Headphones"
+      "icon": "Headphones",
+      "minVersion": "0.16.0"
     },
     {
       "id": "bazarr",
-      "serial": 1,
+      "serial": 2,
       "name": "Bazarr",
       "group": "Downloads",
-      "icon": "Type"
+      "icon": "Type",
+      "minVersion": "0.16.0"
     },
     {
       "id": "changedetection",
-      "serial": 1,
+      "serial": 2,
       "name": "changedetection.io",
       "group": "Tools",
       "icon": "Search"
     },
     {
       "id": "freshrss",
-      "serial": 1,
+      "serial": 2,
       "name": "FreshRSS",
       "group": "Organise",
       "icon": "ScrollText"
     },
     {
       "id": "gitea",
-      "serial": 1,
+      "serial": 2,
       "name": "Gitea",
       "group": "Tools",
-      "icon": "GitBranch"
+      "icon": "GitBranch",
+      "minVersion": "0.16.0"
     },
     {
       "id": "home-assistant",
-      "serial": 1,
+      "serial": 2,
       "name": "Home Assistant",
       "group": "Home",
       "icon": "House"
     },
     {
       "id": "jellyfin",
-      "serial": 1,
+      "serial": 2,
       "name": "Jellyfin",
       "group": "Watch \u0026 listen",
-      "icon": "Clapperboard"
+      "icon": "Clapperboard",
+      "minVersion": "0.16.0"
     },
     {
       "id": "kavita",
-      "serial": 1,
+      "serial": 2,
       "name": "Kavita",
       "group": "Watch \u0026 listen",
       "icon": "BookOpen"
     },
     {
       "id": "lidarr",
-      "serial": 1,
+      "serial": 2,
       "name": "Lidarr",
       "group": "Downloads",
-      "icon": "Music"
+      "icon": "Music",
+      "minVersion": "0.16.0"
     },
     {
       "id": "navidrome",
-      "serial": 1,
+      "serial": 2,
       "name": "Navidrome",
       "group": "Watch \u0026 listen",
       "icon": "Music"
     },
     {
       "id": "nextcloud",
-      "serial": 1,
+      "serial": 2,
       "name": "Nextcloud",
       "group": "Files",
       "icon": "Cloud"
     },
     {
       "id": "picard",
-      "serial": 1,
+      "serial": 2,
       "name": "MusicBrainz Picard",
       "group": "Manage",
       "icon": "Tags"
     },
     {
       "id": "prowlarr",
-      "serial": 1,
+      "serial": 2,
       "name": "Prowlarr",
       "group": "Downloads",
-      "icon": "Search"
+      "icon": "Search",
+      "minVersion": "0.16.0"
     },
     {
       "id": "qbittorrent",
-      "serial": 1,
+      "serial": 2,
       "name": "qBittorrent",
       "group": "Downloads",
-      "icon": "Download"
+      "icon": "Download",
+      "minVersion": "0.16.0"
     },
     {
       "id": "radarr",
-      "serial": 1,
+      "serial": 2,
       "name": "Radarr",
       "group": "Downloads",
-      "icon": "Film"
+      "icon": "Film",
+      "minVersion": "0.16.0"
     },
     {
       "id": "sabnzbd",
-      "serial": 1,
+      "serial": 2,
       "name": "SABnzbd",
       "group": "Downloads",
-      "icon": "Package"
+      "icon": "Package",
+      "minVersion": "0.16.0"
     },
     {
       "id": "seerr",
-      "serial": 1,
+      "serial": 2,
       "name": "Seerr",
       "group": "Watch \u0026 listen",
-      "icon": "Send"
+      "icon": "Send",
+      "minVersion": "0.16.0"
     },
     {
       "id": "sonarr",
-      "serial": 1,
+      "serial": 2,
       "name": "Sonarr",
       "group": "Downloads",
-      "icon": "Play"
+      "icon": "Play",
+      "minVersion": "0.16.0"
     },
     {
       "id": "syncthing",
-      "serial": 1,
+      "serial": 2,
       "name": "Syncthing",
       "group": "Files",
       "icon": "RefreshCw"
     },
     {
       "id": "tinymediamanager",
-      "serial": 1,
+      "serial": 2,
       "name": "tinyMediaManager",
       "group": "Manage",
       "icon": "Film"
     },
     {
       "id": "uptime-kuma",
-      "serial": 1,
+      "serial": 2,
       "name": "Uptime Kuma",
       "group": "Manage",
       "icon": "Activity"
     },
     {
       "id": "vaultwarden",
-      "serial": 1,
+      "serial": 2,
       "name": "Vaultwarden",
       "group": "Home",
       "icon": "Lock"
     },
     {
       "id": "vikunja",
-      "serial": 1,
+      "serial": 2,
       "name": "Vikunja",
       "group": "Organise",
       "icon": "CircleCheck"

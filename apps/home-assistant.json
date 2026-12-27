@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "home-assistant",
     "name": "Home Assistant",
@@ -11,8 +11,8 @@
     "color": "#18bcf2",
     "group": "Home",
     "image": "docker.io/homeassistant/home-assistant",
-    "tag": "2026.11.1",
-    "digest": "sha256:6785d1eca68747a524c156faae1b139ed415c07357386ae6fe17291986e59e82",
+    "tag": "2026.12.3",
+    "digest": "sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae",
     "ports": [
       {
         "name": "web",

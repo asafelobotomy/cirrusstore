@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "uptime-kuma",
     "name": "Uptime Kuma",
@@ -11,8 +11,8 @@
     "color": "#5cdd8b",
     "group": "Manage",
     "image": "docker.io/louislam/uptime-kuma",
-    "tag": "2.5.9",
-    "digest": "sha256:e88415a90dd2f7efecdbc18de0490aff292764a3ac471531bf1d0481725591bd",
+    "tag": "2.5.13",
+    "digest": "sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
     "ports": [
       {
         "name": "web",
