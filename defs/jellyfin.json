@@ -58,5 +58,7 @@
     "path": "/health"
   },
   "minMemoryMB": 1024,
-  "notes": "The first visit walks you through creating the admin account and adding libraries from /media."
+  "notes": "The first visit walks you through creating the admin account and adding libraries from /media.",
+  "network": "media",
+  "minVersion": "0.16.0"
 }

@@ -62,24 +62,22 @@ To publish a change: edit `defs/`, let `scripts/release-check.sh` pass,
 then the maintainer runs `scripts/sign.sh KEY`, commits and pushes
 `site/`, and runs `scripts/publish-site.sh`.
 
-Waiting for the CirrusUX release after 0.15.0: it checks definitions more
-strictly (text is one plain line, paths are plain) and adds Settings to an
-installed app's page. Once it is out, raise `CIRRUSUX_TAG` and
-`CIRRUSUX_COMMIT` in `cirrusux.env` to it, then sign: Vaultwarden's and
-Vikunja's notes already point at Settings for turning new accounts off,
-which older panels don't have, and Gitea now has the same choice
-("Turn off new accounts", tried both ways on 28.5.0).
+The tool is pinned to CirrusUX 0.16.0. Eleven definitions need that version:
+Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, qBittorrent, SABnzbd, Seerr and
+Jellyfin share the private network `media` and find each other by id
+(`http://qbittorrent:8090`), and qBittorrent, Gitea and Audiobookshelf are
+told the port the owner picked. A panel older than 0.16.0 lists these as
+needing a newer CirrusUX. Vaultwarden's, Vikunja's and Gitea's choice to
+turn new accounts off is under Settings on the app's page.
 
 On 26 December 2026 every pin but Jellyfin's was moved to its newest
 release with `scripts/newest.sh --write` (Lidarr and Sonarr by hand, to the
 build `latest` names). Each was tried with Docker in a cloud session: the
 old pin installed, then the new one started on the same data and answered
 its check. The seven LinuxServer images were pulled from Docker Hub by the
-same digest, because that session could not pull from ghcr.io. Not
-confirmed there: Seerr (ghcr.io only) and tinyMediaManager (it started at
-both versions, but its web port never answered in that session). Nobody
-has tried the new pins with Podman or through a panel yet: do that, for
-those two at least, before signing. Uptime Kuma's `latest` is not its
+same digest, because that session could not pull from ghcr.io. Seerr and
+tinyMediaManager (about 40 s to start) were confirmed on 27 December 2026
+on a real machine, during the 0.16.0 release tests. Uptime Kuma's `latest` is not its
 newest 2.x release, so `pins.sh` keeps listing it.
 
 Later: new apps (one per pull request, with the tested tag), and

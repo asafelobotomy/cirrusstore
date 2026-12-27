@@ -54,5 +54,7 @@
     "path": "/ping"
   },
   "minMemoryMB": 256,
-  "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent or SABnzbd by the server's LAN address and port; Prowlarr fills in the indexers. Add /data/media/music as the root folder, and point Navidrome at the same music. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+  "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your music is in, such as /data/music, as the root folder, and point Navidrome at the same music. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+  "network": "media",
+  "minVersion": "0.16.0"
 }

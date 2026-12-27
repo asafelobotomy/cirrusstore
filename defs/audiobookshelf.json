@@ -12,7 +12,7 @@
   "ports": [
     {
       "name": "web",
-      "container": 80,
+      "container": 13378,
       "host": 13378,
       "main": true
     }
@@ -46,12 +46,18 @@
     {
       "name": "TZ",
       "value": "{{tz}}"
+    },
+    {
+      "name": "PORT",
+      "value": "13378"
     }
   ],
+  "runAsUser": true,
   "check": {
     "port": "web",
     "path": "/healthcheck"
   },
   "minMemoryMB": 256,
-  "notes": "The first visit creates the root user."
+  "notes": "The first visit creates the root user.",
+  "minVersion": "0.16.0"
 }

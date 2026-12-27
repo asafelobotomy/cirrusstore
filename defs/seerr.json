@@ -36,5 +36,7 @@
     "path": "/api/v1/status"
   },
   "minMemoryMB": 512,
-  "notes": "Formerly Jellyseerr. The first visit signs you in with your Jellyfin account (Jellyfin's address is the server's LAN address and port 8096), then connects Sonarr and Radarr. People then sign in with their own Jellyfin accounts to make requests."
+  "notes": "Formerly Jellyseerr. The first visit signs you in with your Jellyfin account (Jellyfin's address is jellyfin, port 8096), then connects Sonarr (sonarr, port 8989) and Radarr (radarr, port 7878). People then sign in with their own Jellyfin accounts to make requests.",
+  "network": "media",
+  "minVersion": "0.16.0"
 }
