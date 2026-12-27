@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "gitea",
     "name": "Gitea",
@@ -11,8 +11,8 @@
     "color": "#609926",
     "group": "Tools",
     "image": "docker.io/gitea/gitea",
-    "tag": "28.4.0",
-    "digest": "sha256:aa90e8f00b755b0d665214ab9c14447ea44d3190dbe6b6d0cb46cd9c4f55d309",
+    "tag": "28.5.0",
+    "digest": "sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d",
     "ports": [
       {
         "name": "web",
@@ -48,7 +48,16 @@
       },
       {
         "name": "GITEA__SERVER__SSH_PORT",
-        "value": "2222"
+        "value": "{{port:ssh}}"
+      },
+      {
+        "name": "GITEA__SERVICE__DISABLE_REGISTRATION",
+        "choices": [
+          "false",
+          "true"
+        ],
+        "default": "false",
+        "label": "Turn off new accounts"
       }
     ],
     "check": {
@@ -56,6 +65,7 @@
       "path": "/api/healthz"
     },
     "minMemoryMB": 256,
-    "notes": "The first visit shows the setup page: keep SQLite, set the server's address, and create the admin account at the bottom. Git over SSH uses port 2222."
+    "notes": "The first visit shows the setup page: keep SQLite, set the server's address, and create the admin account at the bottom. Git over SSH uses the ssh port you pick, 2222 at first. Anyone who reaches it can make an account: turn new accounts off once yours exists, in Settings on this app's page.",
+    "minVersion": "0.16.0"
   }
 }

@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "sonarr",
     "name": "Sonarr",
@@ -11,8 +11,8 @@
     "color": "#35c5f4",
     "group": "Downloads",
     "image": "ghcr.io/linuxserver/sonarr",
-    "tag": "4.0.20.3014-ls4",
-    "digest": "sha256:673dc4609a5672bc8e46069c86ffcea283a86b48d34a6c93d8da8c24a1b87571",
+    "tag": "4.0.20.3014-ls11",
+    "digest": "sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293",
     "ports": [
       {
         "name": "web",
@@ -58,6 +58,8 @@
       "path": "/ping"
     },
     "minMemoryMB": 256,
-    "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent or SABnzbd by the server's LAN address and port; Prowlarr fills in the indexers. Add /data/media/series as the root folder. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+    "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your series are in, such as /data/series, as the root folder. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+    "network": "media",
+    "minVersion": "0.16.0"
   }
 }

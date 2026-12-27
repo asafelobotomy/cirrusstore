@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "lidarr",
     "name": "Lidarr",
@@ -11,8 +11,8 @@
     "color": "#00a65b",
     "group": "Downloads",
     "image": "ghcr.io/linuxserver/lidarr",
-    "tag": "3.1.6.5079-ls48",
-    "digest": "sha256:a91ef0642c15c9bd7c4260fee98fa99972c61601e37c8a96411d6a9cf0e9ad40",
+    "tag": "3.1.6.5079-ls54",
+    "digest": "sha256:a41dc107e2ef71a8f6dd4dffb0e3d996dbdf1861203198f59b8a522953d1e77d",
     "ports": [
       {
         "name": "web",
@@ -58,6 +58,8 @@
       "path": "/ping"
     },
     "minMemoryMB": 256,
-    "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent or SABnzbd by the server's LAN address and port; Prowlarr fills in the indexers. Add /data/media/music as the root folder, and point Navidrome at the same music. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+    "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your music is in, such as /data/music, as the root folder, and point Navidrome at the same music. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+    "network": "media",
+    "minVersion": "0.16.0"
   }
 }

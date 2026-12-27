@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "picard",
     "name": "MusicBrainz Picard",
@@ -11,8 +11,8 @@
     "color": "#8d7cf6",
     "group": "Manage",
     "image": "docker.io/jlesage/musicbrainz-picard",
-    "tag": "v26.11.1",
-    "digest": "sha256:80f082c3631e68e9163b1ed658d2612e8ec8396bfed51090ed3967cad08e2964",
+    "tag": "v26.12.3",
+    "digest": "sha256:f3821ae370bcd06662d7d846cfd47d58ce90cd65d7d3f10090fbba386d39db89",
     "ports": [
       {
         "name": "web",
@@ -58,6 +58,6 @@
       "path": "/"
     },
     "minMemoryMB": 512,
-    "notes": "It runs as a desktop in the browser, with no password of its own: keep it to your LAN and tailnet. Your music is in /storage, written as the apps' user (set APPS_MEDIA_UID and APPS_MEDIA_GID to your media's owner). Turn off Picard's own update check in its Options: CirrusStore updates it."
+    "notes": "It runs as a desktop in the browser, with no password of its own: keep it to your LAN and tailnet. Your music is in /storage, written as the apps' user. Turn off Picard's own update check in its Options: CirrusStore updates it."
   }
 }
