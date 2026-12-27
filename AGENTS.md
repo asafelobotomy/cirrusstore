@@ -47,8 +47,8 @@ layout.
 
 ## Open work
 The first site was published on 11 November 2026 (serial 1, 19 apps).
-The current one is serial 2, signed on 19 November 2026 with 24 apps, and
-expires on 18 May 2027. The first was signed by the maintainer, deployed by GitHub Pages,
+The current one is serial 3, signed on 27 December 2026 with 24 apps, and
+expires on 25 June 2027. The first was signed by the maintainer, deployed by GitHub Pages,
 verified from a download against `cirrusstore.pub`, and fetched by a
 CirrusUX 0.7.1 panel, which installed, opened and removed Prowlarr from it.
 Every app was first installed, opened and removed through a panel on a
@@ -81,5 +81,6 @@ on a real machine, during the 0.16.0 release tests. Uptime Kuma's `latest` is no
 newest 2.x release, so `pins.sh` keeps listing it.
 
 Later: new apps (one per pull request, with the tested tag), and
-re-signing before 18 May 2027 (the weekly check fails from 18 April). The
-apps page first appears the next time `scripts/publish-site.sh` runs.
+re-signing before 25 June 2027 (the weekly check fails from 26 May). The
+serial 3 catalogue was verified from a fresh download, but not yet
+installed from through a panel.
