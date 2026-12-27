@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "freshrss",
     "name": "FreshRSS",
@@ -11,8 +11,8 @@
     "color": "#0062be",
     "group": "Organise",
     "image": "docker.io/freshrss/freshrss",
-    "tag": "1.30.4",
-    "digest": "sha256:af44385229541bee24aa9148d0ff8f3b40e095373c63a2c0f74e09a27d3c59df",
+    "tag": "1.31.1",
+    "digest": "sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43",
     "ports": [
       {
         "name": "web",

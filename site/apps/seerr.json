@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "seerr",
     "name": "Seerr",
@@ -11,8 +11,8 @@
     "color": "#6366f1",
     "group": "Watch & listen",
     "image": "ghcr.io/seerr-team/seerr",
-    "tag": "v3.5.1",
-    "digest": "sha256:d8fab675b55ad293ded98fd71efcfd46054cbad9746534ae1cc4794a88c0b3be",
+    "tag": "v3.5.2",
+    "digest": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
     "ports": [
       {
         "name": "web",
@@ -40,6 +40,8 @@
       "path": "/api/v1/status"
     },
     "minMemoryMB": 512,
-    "notes": "Formerly Jellyseerr. The first visit signs you in with your Jellyfin account (Jellyfin's address is the server's LAN address and port 8096), then connects Sonarr and Radarr. People then sign in with their own Jellyfin accounts to make requests."
+    "notes": "Formerly Jellyseerr. The first visit signs you in with your Jellyfin account (Jellyfin's address is jellyfin, port 8096), then connects Sonarr (sonarr, port 8989) and Radarr (radarr, port 7878). People then sign in with their own Jellyfin accounts to make requests.",
+    "network": "media",
+    "minVersion": "0.16.0"
   }
 }

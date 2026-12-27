@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "actual",
     "name": "Actual Budget",
@@ -11,8 +11,8 @@
     "color": "#8719e0",
     "group": "Organise",
     "image": "docker.io/actualbudget/actual-server",
-    "tag": "26.11.0",
-    "digest": "sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
+    "tag": "26.12.0",
+    "digest": "sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316",
     "ports": [
       {
         "name": "web",

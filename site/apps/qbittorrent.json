@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "qbittorrent",
     "name": "qBittorrent",
@@ -11,25 +11,28 @@
     "color": "#2f67ba",
     "group": "Downloads",
     "image": "ghcr.io/linuxserver/qbittorrent",
-    "tag": "5.3.0_v2.1.2-ls487",
-    "digest": "sha256:3d4c4545d51a690a0df15a2ff99038823a88a9822df8e794526447b9afbd7384",
+    "tag": "5.3.2_v2.1.3-ls496",
+    "digest": "sha256:9bcd82a33cb07a1e22b132f3cc68bb3ac999442da8bed17728d5cf1f4b3eb5af",
     "ports": [
       {
         "name": "web",
         "container": 8090,
         "host": 8090,
-        "main": true
+        "main": true,
+        "same": true
       },
       {
         "name": "peers",
         "container": 6881,
-        "host": 6881
+        "host": 6881,
+        "same": true
       },
       {
         "name": "peers-udp",
         "container": 6881,
         "host": 6881,
-        "protocol": "udp"
+        "protocol": "udp",
+        "same": true
       }
     ],
     "volumes": [
@@ -65,11 +68,11 @@
       },
       {
         "name": "WEBUI_PORT",
-        "value": "8090"
+        "value": "{{port:web}}"
       },
       {
         "name": "TORRENTING_PORT",
-        "value": "6881"
+        "value": "{{port:peers}}"
       }
     ],
     "check": {
@@ -77,6 +80,8 @@
       "path": "/"
     },
     "minMemoryMB": 256,
-    "notes": "Keep the suggested web port, 8090: qBittorrent refuses its own page when the two sides differ. Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Set the download folder to /data/downloads. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+    "notes": "Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Set the download folder to /data/downloads. Sonarr, Radarr and Lidarr reach it as qbittorrent, on its web port. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+    "network": "media",
+    "minVersion": "0.16.0"
   }
 }

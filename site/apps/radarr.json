@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 1,
-  "expires": "2027-05-18T13:20:02Z",
+  "serial": 2,
+  "expires": "2027-06-25T09:34:09Z",
   "app": {
     "id": "radarr",
     "name": "Radarr",
@@ -11,8 +11,8 @@
     "color": "#ffc230",
     "group": "Downloads",
     "image": "ghcr.io/linuxserver/radarr",
-    "tag": "6.4.4.10685-ls326",
-    "digest": "sha256:51a9ac2a9eb47afc833541e5fd6c11b86eb9f810694c22fa2429e3078e9194b2",
+    "tag": "7.1.2.11103-ls332",
+    "digest": "sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d",
     "ports": [
       {
         "name": "web",
@@ -58,6 +58,8 @@
       "path": "/ping"
     },
     "minMemoryMB": 256,
-    "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent or SABnzbd by the server's LAN address and port; Prowlarr fills in the indexers. Add /data/media/films as the root folder. Give every download app the same Media and downloads folder, with downloads in /data/downloads and your library in /data/media, so finished files move into the library without being copied. The folder must belong to the apps' user (or set APPS_MEDIA_UID and APPS_MEDIA_GID to its owner); point Jellyfin at the library inside it."
+    "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your films are in, such as /data/films, as the root folder. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
+    "network": "media",
+    "minVersion": "0.16.0"
   }
 }
