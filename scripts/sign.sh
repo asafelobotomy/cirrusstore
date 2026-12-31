@@ -26,6 +26,19 @@ else
 fi
 cd "$root"
 
+# Only what was reviewed gets signed: defs/ as it is on main, with nothing
+# changed or added beside it. SIGN_ANYWAY=1 signs the folder as it stands
+# (a trial run with a throwaway key, say).
+if [ "${SIGN_ANYWAY:-}" != 1 ]; then
+	git fetch -q origin main || { echo "sign.sh: can't reach origin to compare defs/ with main" >&2; exit 1; }
+	if [ -n "$(git status --porcelain -- defs)" ] || ! git diff --quiet origin/main -- defs; then
+		echo "sign.sh: defs/ differs from origin/main. Sign what was merged: git checkout main && git pull" >&2
+		git status --short -- defs >&2
+		git diff --stat origin/main -- defs >&2
+		exit 1
+	fi
+fi
+
 # Broken definitions are refused before anything is signed. The old site
 # isn't checked: an expired one is exactly what this run replaces.
 scripts/check.sh --defs-only >/dev/null
