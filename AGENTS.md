@@ -32,9 +32,13 @@ layout.
   image index for multi-arch images), never `latest`, betas or release
   candidates. Find a digest with
   `skopeo inspect --raw docker://IMAGE:TAG | sha256sum`.
-- Set `minVersion` only when a definition uses a field newer than some
-  CirrusUX release, and keep `cirrusux.env` at or above the newest
-  `minVersion` (raise `CIRRUSUX_TAG` and `CIRRUSUX_COMMIT` together).
+- No backward compatibility yet: until the maintainer confirms a real install
+  of CirrusUX, no server runs an older one that has to be told. So leave
+  `minVersion` out of new definitions. Eleven still have `0.16.0`, because
+  the pinned tool insists; take it out once `cirrusux.env` pins a release
+  that doesn't (CirrusUX after 0.17.0), with the next signing.
+- Keep `cirrusux.env` at a release that knows every field used in `defs/`
+  (raise `CIRRUSUX_TAG` and `CIRRUSUX_COMMIT` together).
 - Download apps (the Downloads group) share one writable media volume,
   `data` at `/data`: downloads in `/data/downloads`, the library in
   `/data/media/{films,series,music}`, so finished files move without a copy.
@@ -46,13 +50,10 @@ layout.
   home user wouldn't know.
 
 ## Open work
-The first site was published on 11 November 2026 (serial 1, 19 apps).
-The current one is serial 3, signed on 27 December 2026 with 24 apps, and
-expires on 25 June 2027. The first was signed by the maintainer, deployed by GitHub Pages,
-verified from a download against `cirrusstore.pub`, and fetched by a
-CirrusUX 0.7.1 panel, which installed, opened and removed Prowlarr from it.
-Every app was first installed, opened and removed through a panel on a
-Debian 13 test VM (Podman), and Sonarr updated through the update check.
+The published site is serial 3, signed on 27 December 2026 with 24 apps, and
+expires on 25 June 2027. It was verified from a fresh download, but not yet
+installed from through a panel. Re-sign it before it expires (the weekly
+check fails from 26 May).
 
 When pinning a LinuxServer image, check the tag against the `latest`
 digest, not the highest build number: LinuxServer restarts its build
@@ -62,25 +63,13 @@ To publish a change: edit `defs/`, let `scripts/release-check.sh` pass,
 then the maintainer runs `scripts/sign.sh KEY`, commits and pushes
 `site/`, and runs `scripts/publish-site.sh`.
 
-The tool is pinned to CirrusUX 0.16.0. Eleven definitions need that version:
 Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, qBittorrent, SABnzbd, Seerr and
 Jellyfin share the private network `media` and find each other by id
 (`http://qbittorrent:8090`), and qBittorrent, Gitea and Audiobookshelf are
-told the port the owner picked. A panel older than 0.16.0 lists these as
-needing a newer CirrusUX. Vaultwarden's, Vikunja's and Gitea's choice to
-turn new accounts off is under Settings on the app's page.
+told the port the owner picked. Vaultwarden's, Vikunja's and Gitea's choice
+to turn new accounts off is under Settings on the app's page.
 
-On 26 December 2026 every pin but Jellyfin's was moved to its newest
-release with `scripts/newest.sh --write` (Lidarr and Sonarr by hand, to the
-build `latest` names). Each was tried with Docker in a cloud session: the
-old pin installed, then the new one started on the same data and answered
-its check. The seven LinuxServer images were pulled from Docker Hub by the
-same digest, because that session could not pull from ghcr.io. Seerr and
-tinyMediaManager (about 40 s to start) were confirmed on 27 December 2026
-on a real machine, during the 0.16.0 release tests. Uptime Kuma's `latest` is not its
-newest 2.x release, so `pins.sh` keeps listing it.
+Uptime Kuma's `latest` is not its newest 2.x release, so `pins.sh` keeps
+listing it.
 
-Later: new apps (one per pull request, with the tested tag), and
-re-signing before 25 June 2027 (the weekly check fails from 26 May). The
-serial 3 catalogue was verified from a fresh download, but not yet
-installed from through a panel.
+Later: new apps (one per pull request, with the tested tag).

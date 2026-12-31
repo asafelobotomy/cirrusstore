@@ -9,9 +9,9 @@ arrive this way without waiting for a CirrusUX release.
 
 ## Status
 
-Published since 11 November 2026. The current catalogue has 24 apps (serial
-2) and is signed until 18 May 2027. The public key is in CirrusUX since 0.7.1. What is left is in
-[AGENTS.md](AGENTS.md), "Open work".
+The current catalogue has 24 apps (serial 3, signed on 27 December 2026) and
+is signed until 25 June 2027. What is left is in [AGENTS.md](AGENTS.md),
+"Open work".
 
 ## How it fits together
 
@@ -77,8 +77,7 @@ that is `SSH_AUTH_SOCK=~/.ssh/proton-pass-ssh-agent.sock scripts/sign.sh --agent
 ## Built-in apps
 
 CirrusUX also carries its own copies of these definitions
-(`internal/catalogue/apps/`), so a panel works with no network. `defs/`
-started as a copy of those from v0.7.1. Once a panel has checked
+(`internal/catalogue/apps/`), so a panel works with no network. Once a panel has checked
 CirrusStore, a definition here replaces the built-in one with the same id.
 The two may drift apart; that is expected, and the built-in copies only
 change with a CirrusUX release.

@@ -37,8 +37,7 @@ app should:
 4. Open a pull request saying which tag you tested, on which runtime
    (Podman or Docker) and CPU.
 
-Don't touch `site/`: the maintainer signs it after merging. Apps that need
-several containers can't be described yet. App ids are unique across all
+Don't touch `site/`: the maintainer signs it after merging. App ids are unique across all
 sources, so choose a plain, distinct one.
 
 By sending a change, you agree it's released under the GNU AGPL 3.0 or
