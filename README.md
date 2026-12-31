@@ -74,6 +74,12 @@ can stay in a password manager. The agent must hold the key in
 that is `SSH_AUTH_SOCK=~/.ssh/proton-pass-ssh-agent.sock scripts/sign.sh --agent`;
 `pass-cli`'s own agent uses a different socket.
 
+The signature is a plain Ed25519 one over the file's bytes, so an agent
+that holds this key must never be forwarded to another machine (`ssh -A`):
+that machine could ask it to sign a catalogue file. `sign.sh` refuses to
+sign when `defs/` differs from `origin/main`, so only merged definitions
+are signed.
+
 ## Built-in apps
 
 CirrusUX also carries its own copies of these definitions

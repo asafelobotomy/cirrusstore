@@ -72,4 +72,14 @@ to turn new accounts off is under Settings on the app's page.
 Uptime Kuma's `latest` is not its newest 2.x release, so `pins.sh` keeps
 listing it.
 
+The next signing publishes one change: Gitea installs with new accounts
+off (the admin account is made on its setup page). `sign.sh` now refuses
+when `defs/` differs from `origin/main`.
+
+Known and left as it is: Vaultwarden and Vikunja install with sign-up on,
+because the first account can only be made that way; their notes say to
+turn it off. Picard and tinyMediaManager have no password: the images can
+ask for one, but a definition has no way to give the owner a password of
+their choosing.
+
 Later: new apps (one per pull request, with the tested tag).
