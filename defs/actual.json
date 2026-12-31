@@ -40,5 +40,6 @@
     "path": "/health"
   },
   "minMemoryMB": 256,
-  "notes": "Browsers only open it over HTTPS: reach it through tailscale serve or your reverse proxy. The first visit sets the server password."
+  "needsHTTPS": true,
+  "notes": "Browsers only open it over HTTPS: keep its HTTPS address on, or use your own reverse proxy. The first visit sets the server password."
 }

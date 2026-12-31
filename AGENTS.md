@@ -43,6 +43,12 @@ layout.
   `data` at `/data`: downloads in `/data/downloads`, the library in
   `/data/media/{films,series,music}`, so finished files move without a copy.
   New ones follow the same layout.
+- An app starts ready to use: whatever it needs to know about the server goes
+  in `env`, or in `files` (CirrusUX's docs/APPS.md, "Starting files") when
+  the app only reads it from its own settings file. `notes` is for what only
+  the owner can do. Try it by the server's name, by its address, and with the
+  headers of an HTTPS address (`X-Forwarded-For: 100.64.0.5`): Home Assistant
+  and SABnzbd refused those.
 - No host port may clash with another app's: check every file in `defs/`.
 - No secrets and no personal details: use `homeserver`, `192.0.2.x`,
   `aa:bb:cc:dd:ee:ff`.
@@ -75,6 +81,14 @@ listing it.
 The next signing publishes one change: Gitea installs with new accounts
 off (the admin account is made on its setup page). `sign.sh` now refuses
 when `defs/` differs from `origin/main`.
+
+`files` and `needsHTTPS` need the CirrusUX release after 0.18.0: raise
+`cirrusux.env` to it before this is signed. Until then, check with
+`CIRRUSUX_SRC=../CirrusUX scripts/check.sh`.
+
+Still made by hand after an install, because no definition can do it: each
+app's own account, the API keys and download apps in Sonarr, Radarr, Lidarr,
+Prowlarr, Bazarr and Seerr, and Nextcloud's other addresses.
 
 Known and left as it is: Vaultwarden and Vikunja install with sign-up on,
 because the first account can only be made that way; their notes say to

@@ -47,6 +47,14 @@
     {
       "name": "TZ",
       "value": "{{tz}}"
+    },
+    {
+      "name": "LIDARR__LOG__LEVEL",
+      "value": "info"
+    },
+    {
+      "name": "LIDARR__LOG__ANALYTICSENABLED",
+      "value": "false"
     }
   ],
   "check": {
@@ -54,7 +62,8 @@
     "path": "/ping"
   },
   "minMemoryMB": 256,
-  "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your music is in, such as /data/music, as the root folder, and point Navidrome at the same music. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
   "network": "media",
-  "minVersion": "0.16.0"
+  "minVersion": "0.16.0",
+  "stopSeconds": 30,
+  "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your music is in, such as /data/music, as the root folder, and point Navidrome at the same music. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }

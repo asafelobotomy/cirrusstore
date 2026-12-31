@@ -54,7 +54,24 @@
     "path": "/"
   },
   "minMemoryMB": 256,
-  "notes": "The first visit runs a wizard for your Usenet provider; set the folders to /data/downloads/incomplete and /data/downloads/complete. Sonarr, Radarr and Lidarr reach it as sabnzbd, port 8080. If it says the hostname failed verification, open it once by the server's IP address and add the name under Config → Special → host_whitelist. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
   "network": "media",
-  "minVersion": "0.16.0"
+  "minVersion": "0.16.0",
+  "files": [
+    {
+      "volume": "config",
+      "path": "sabnzbd.ini",
+      "lines": [
+        "__version__ = 19",
+        "__encoding__ = utf-8",
+        "[misc]",
+        "download_dir = /data/downloads/incomplete",
+        "complete_dir = /data/downloads/complete",
+        "permissions = 775",
+        "host_whitelist = sabnzbd, {{hosts}}",
+        "local_ranges = 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, fc00::/7, fe80::/10"
+      ]
+    }
+  ],
+  "stopSeconds": 30,
+  "notes": "The first visit runs a wizard for your Usenet provider. Downloads go to /data/downloads/complete. Sonarr, Radarr and Lidarr reach it as sabnzbd, port 8080. It answers to the server's own names and its IP address; add another name under Config → Special → host_whitelist. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }
