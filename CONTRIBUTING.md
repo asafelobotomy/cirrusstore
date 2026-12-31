@@ -15,8 +15,9 @@ app should:
 - have released steadily for at least three years, with a release in the
   last six months;
 - run as one container, with no separate database;
-- have no default password: the first visit creates the admin account, or
-  the app has nothing to protect and says so in its notes;
+- have no default password: the first visit creates the admin account, the
+  server makes a password (`login`), or the app has nothing to protect and
+  says so in its notes;
 - fit what a definition can say: no host networking, no ports below 1024,
   no secrets in the environment;
 - tag stable releases with plain version numbers, so the update check
