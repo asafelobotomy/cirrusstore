@@ -70,5 +70,5 @@
       ]
     }
   ],
-  "notes": "Turn on sign-in first, under Settings → General → Security. Then turn on Sonarr and Radarr: their addresses are filled in, so each only needs its API key (in its Settings → General). Pick your languages and subtitle providers. Subtitles are saved next to each video. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
+  "notes": "Turn on sign-in first, under Settings → General → Security. CirrusUX links it with Sonarr and Radarr when they are installed, before or after it. Pick your languages and subtitle providers. Subtitles are saved next to each video. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }

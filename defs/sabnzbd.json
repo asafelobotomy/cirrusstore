@@ -73,5 +73,5 @@
     }
   ],
   "stopSeconds": 30,
-  "notes": "The first visit runs a wizard for your Usenet provider. Downloads go to /data/downloads/complete. Sonarr, Radarr and Lidarr reach it as sabnzbd, port 8080. It answers to the server's own names and its IP address; add another name under Config → Special → host_whitelist. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
+  "notes": "The first visit runs a wizard for your Usenet provider. Downloads go to /data/downloads/complete. CirrusUX links it with Sonarr, Radarr and Lidarr when they are installed. It answers to the server's own names and its IP address; add another name under Config → Special → host_whitelist. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }

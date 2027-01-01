@@ -54,5 +54,5 @@
   "network": "media",
   "minVersion": "0.16.0",
   "stopSeconds": 30,
-  "notes": "The first visit asks you to choose how to sign in. Add your indexers, then Sonarr, Radarr and Lidarr under Settings → Apps: http://sonarr:8989, http://radarr:7878 and http://lidarr:8686, with http://prowlarr:9696 as Prowlarr's own address and each one's API key (in its Settings → General). Prowlarr then keeps their indexer lists up to date."
+  "notes": "The first visit asks you to choose how to sign in. Then add your indexers: CirrusUX links Prowlarr with Sonarr, Radarr and Lidarr when they are installed, before or after it, and Prowlarr keeps their indexer lists up to date."
 }

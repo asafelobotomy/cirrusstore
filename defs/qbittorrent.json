@@ -97,11 +97,12 @@
         "",
         "[Preferences]",
         "Connection\\UPnP=false",
+        "WebUI\\APIKey=qbt_{{random:28}}",
         "WebUI\\Address=*",
         "WebUI\\ServerDomains=*"
       ]
     }
   ],
   "stopSeconds": 60,
-  "notes": "Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Downloads go to /data/downloads, and unfinished ones to the incomplete folder in it. Sonarr, Radarr and Lidarr reach it as qbittorrent, on its web port. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
+  "notes": "Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Downloads go to /data/downloads, and unfinished ones to the incomplete folder in it. CirrusUX links it with Sonarr, Radarr and Lidarr when they are installed, through the API key in its Web UI options. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }

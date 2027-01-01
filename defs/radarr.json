@@ -65,5 +65,5 @@
   "network": "media",
   "minVersion": "0.16.0",
   "stopSeconds": 30,
-  "notes": "The first visit asks you to choose how to sign in. Under Settings → Download Clients, add qBittorrent (host qbittorrent, port 8090) or SABnzbd (host sabnzbd, port 8080); Prowlarr fills in the indexers. Add the folder your films are in, such as /data/films, as the root folder. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
+  "notes": "The first visit asks you to choose how to sign in. CirrusUX links it with qBittorrent, SABnzbd and Prowlarr when they are installed, before or after it, and files your films in /data/films unless your folders already have other names: then add yours under Settings → Media Management. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }

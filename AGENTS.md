@@ -41,7 +41,7 @@ layout.
   (raise `CIRRUSUX_TAG` and `CIRRUSUX_COMMIT` together).
 - Download apps (the Downloads group) share one writable media volume,
   `data` at `/data`: downloads in `/data/downloads`, the library in
-  `/data/media/{films,series,music}`, so finished files move without a copy.
+  `/data/{films,series,music}`, so finished files move without a copy.
   New ones follow the same layout.
 - An app starts ready to use: whatever it needs to know about the server goes
   in `env`, or in `files` (CirrusUX's docs/APPS.md, "Starting files") when
@@ -82,13 +82,17 @@ The next signing publishes one change: Gitea installs with new accounts
 off (the admin account is made on its setup page). `sign.sh` now refuses
 when `defs/` differs from `origin/main`.
 
-`files` and `needsHTTPS` need the CirrusUX release after 0.18.0: raise
+`files` (with `{{random:28}}`) and `needsHTTPS` need the CirrusUX release after 0.18.0: raise
 `cirrusux.env` to it before this is signed. Until then, check with
 `CIRRUSUX_SRC=../CirrusUX scripts/check.sh`.
 
 Still made by hand after an install, because no definition can do it: each
-app's own account, the API keys and download apps in Sonarr, Radarr, Lidarr,
-Prowlarr, Bazarr and Seerr, and Nextcloud's other addresses.
+app's own account, and Nextcloud's other addresses. CirrusUX itself links
+Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Seerr, qBittorrent and SABnzbd
+(`internal/applink` there): it reads their API keys from their settings files,
+and the web ports and the `config` and `data` volumes from their definitions.
+Keep those names, and when you raise one of these images, try an install of
+the group.
 
 Known and left as it is: Vaultwarden and Vikunja install with sign-up on,
 because the first account can only be made that way; their notes say to
