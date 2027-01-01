@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 3,
-  "expires": "2027-06-25T09:34:09Z",
+  "serial": 4,
+  "expires": "2027-06-30T13:23:20Z",
   "apps": [
     {
       "id": "actual",
@@ -42,7 +42,7 @@
     },
     {
       "id": "gitea",
-      "serial": 2,
+      "serial": 3,
       "name": "Gitea",
       "group": "Tools",
       "icon": "GitBranch",

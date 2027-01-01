@@ -9,8 +9,8 @@ arrive this way without waiting for a CirrusUX release.
 
 ## Status
 
-The current catalogue has 24 apps (serial 3, signed on 27 December 2026) and
-is signed until 25 June 2027. What is left is in [AGENTS.md](AGENTS.md),
+The current catalogue has 24 apps (serial 4, signed on 1 January 2027) and
+is signed until 30 June 2027. What is left is in [AGENTS.md](AGENTS.md),
 "Open work".
 
 ## How it fits together

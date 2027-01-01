@@ -50,10 +50,10 @@ layout.
   home user wouldn't know.
 
 ## Open work
-The published site is serial 3, signed on 27 December 2026 with 24 apps, and
-expires on 25 June 2027. It was verified from a fresh download, but not yet
-installed from through a panel. Re-sign it before it expires (the weekly
-check fails from 26 May).
+The published site is serial 4, signed on 1 January 2027 with 24 apps, and
+expires on 30 June 2027. All 24 apps of serial 3 were installed through a
+panel (CirrusUX 0.18.0, Debian 13, Podman). Re-sign it before it expires
+(the weekly check fails from 31 May).
 
 When pinning a LinuxServer image, check the tag against the `latest`
 digest, not the highest build number: LinuxServer restarts its build
@@ -72,9 +72,8 @@ to turn new accounts off is under Settings on the app's page.
 Uptime Kuma's `latest` is not its newest 2.x release, so `pins.sh` keeps
 listing it.
 
-The next signing publishes one change: Gitea installs with new accounts
-off (the admin account is made on its setup page). `sign.sh` now refuses
-when `defs/` differs from `origin/main`.
+Gitea installs with new accounts off since serial 4 (the admin account is
+made on its setup page). `sign.sh` refuses when `defs/` differs from `origin/main`.
 
 Known and left as it is: Vaultwarden and Vikunja install with sign-up on,
 because the first account can only be made that way; their notes say to
