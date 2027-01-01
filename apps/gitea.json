@@ -1,7 +1,7 @@
 {
   "source": "cirrusstore",
-  "serial": 2,
-  "expires": "2027-06-25T09:34:09Z",
+  "serial": 3,
+  "expires": "2027-06-30T13:23:20Z",
   "app": {
     "id": "gitea",
     "name": "Gitea",
@@ -56,7 +56,7 @@
           "false",
           "true"
         ],
-        "default": "false",
+        "default": "true",
         "label": "Turn off new accounts"
       }
     ],
@@ -65,7 +65,7 @@
       "path": "/api/healthz"
     },
     "minMemoryMB": 256,
-    "notes": "The first visit shows the setup page: keep SQLite, set the server's address, and create the admin account at the bottom. Git over SSH uses the ssh port you pick, 2222 at first. Anyone who reaches it can make an account: turn new accounts off once yours exists, in Settings on this app's page.",
+    "notes": "The first visit shows the setup page: keep SQLite, set the server's address, and create the admin account at the bottom. Git over SSH uses the ssh port you pick, 2222 at first. New accounts are off: the admin adds people, or turn sign-up on in Settings on this app's page.",
     "minVersion": "0.16.0"
   }
 }
