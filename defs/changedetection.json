@@ -28,6 +28,18 @@
     {
       "name": "TZ",
       "value": "{{tz}}"
+    },
+    {
+      "name": "BASE_URL",
+      "value": "{{url:web}}"
+    },
+    {
+      "name": "USE_X_SETTINGS",
+      "value": "1"
+    },
+    {
+      "name": "DISABLE_VERSION_CHECK",
+      "value": "true"
     }
   ],
   "runAsUser": true,

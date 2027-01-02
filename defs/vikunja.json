@@ -46,6 +46,14 @@
       ],
       "default": "true",
       "label": "Allow new accounts"
+    },
+    {
+      "name": "VIKUNJA_SERVICE_SECRET",
+      "value": "{{secret:jwt}}"
+    },
+    {
+      "name": "VIKUNJA_SERVICE_PUBLICURL",
+      "value": "{{url:web}}"
     }
   ],
   "runAsUser": true,

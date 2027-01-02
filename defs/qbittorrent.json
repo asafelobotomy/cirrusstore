@@ -76,7 +76,33 @@
     "path": "/"
   },
   "minMemoryMB": 256,
-  "notes": "Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Set the download folder to /data/downloads. Sonarr, Radarr and Lidarr reach it as qbittorrent, on its web port. Every download app has the same Media and downloads folder, so finished files move into the library without being copied.",
   "network": "media",
-  "minVersion": "0.16.0"
+  "minVersion": "0.16.0",
+  "files": [
+    {
+      "volume": "config",
+      "path": "qBittorrent/qBittorrent.conf",
+      "lines": [
+        "[AutoRun]",
+        "enabled=false",
+        "program=",
+        "",
+        "[BitTorrent]",
+        "Session\\DefaultSavePath=/data/downloads",
+        "Session\\TempPath=/data/downloads/incomplete",
+        "Session\\TempPathEnabled=true",
+        "",
+        "[LegalNotice]",
+        "Accepted=true",
+        "",
+        "[Preferences]",
+        "Connection\\UPnP=false",
+        "WebUI\\APIKey=qbt_{{random:28}}",
+        "WebUI\\Address=*",
+        "WebUI\\ServerDomains=*"
+      ]
+    }
+  ],
+  "stopSeconds": 60,
+  "notes": "Sign in as admin with the temporary password in the app's log, then set your own under Tools → Options → Web UI. Downloads go to /data/downloads, and unfinished ones to the incomplete folder in it. CirrusUX links it with Sonarr, Radarr and Lidarr when they are installed, through the API key in its Web UI options. Every download app has the same Media and downloads folder, so finished files move into the library without being copied."
 }
