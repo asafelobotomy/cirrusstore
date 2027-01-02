@@ -77,8 +77,10 @@ made on its setup page). `sign.sh` refuses when `defs/` differs from `origin/mai
 
 Known and left as it is: Vaultwarden and Vikunja install with sign-up on,
 because the first account can only be made that way; their notes say to
-turn it off. Picard and tinyMediaManager have no password: the images can
-ask for one, but a definition has no way to give the owner a password of
-their choosing.
+turn it off.
+
+Picard and tinyMediaManager have `login`: the server makes their password
+and shows it to the owner once. Only CirrusUX after 0.18.0 reads that, so
+raise `cirrusux.env` to that release before signing them.
 
 Later: new apps (one per pull request, with the tested tag).
